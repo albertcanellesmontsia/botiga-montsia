@@ -1,0 +1,10 @@
+services:
+  botiga:
+    image: botiga:${IMAGE_TAG:-latest}
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      APP_KEY: ${APP_KEY}
+      APP_ENV: production
+    restart: unless-stopped
